@@ -118,8 +118,8 @@ class TrackChanges():
             return
         season_numbers = [e.seasonNumber for e in episodes]
         min_season_number, max_season_number = min(season_numbers), max(season_numbers)
-        min_episode_number = min([e.episodeNumber for e in episodes if e.seasonNumber == min_season_number])
-        max_episode_number = max([e.episodeNumber for e in episodes if e.seasonNumber == max_season_number])
+        min_episode_number = min([e.episodeNumber for e in episodes if e.seasonNumber == min_season_number and e.episodeNumber is not None], default=0)
+        max_episode_number = max([e.episodeNumber for e in episodes if e.seasonNumber == max_season_number and e.episodeNumber is not None], default=0)
         from_str = f"S{min_season_number:02}E{min_episode_number:02}"
         to_str = f"S{max_season_number:02}E{max_episode_number:02}"
         range_str = f"{from_str} - {to_str}" if from_str != to_str else from_str
